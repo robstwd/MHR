@@ -93,13 +93,19 @@ Content-Type: application/fhir+json
 {
   "resourceType": "Bundle",
   "type": "document",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:77777777-7777-4777-8777-777777777777"
+  },
   "timestamp": "2026-01-28T10:30:00+10:00",
   "entry": [
     {
-      "fullUrl": "urn:uuid:composition-uuid",
+      "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111111",
       "resource": {
         "resourceType": "Composition",
         "status": "final",
+        "date": "2026-01-28T10:30:00+10:00",
+        "title": "Discharge summary",
         "type": {
           "coding": [
             {
@@ -110,18 +116,18 @@ Content-Type: application/fhir+json
           ]
         },
         "subject": {
-          "reference": "urn:uuid:patient-uuid"
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
         },
         "author": [
           {
-            "reference": "urn:uuid:practitioner-uuid"
+            "reference": "urn:uuid:33333333-3333-4333-8333-333333333333"
           }
         ],
         "section": [
           {
             "entry": [
               {
-                "reference": "urn:uuid:observation-uuid"
+                "reference": "urn:uuid:44444444-4444-4444-8444-444444444444"
               }
             ]
           }
@@ -129,7 +135,7 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:patient-uuid",
+      "fullUrl": "urn:uuid:22222222-2222-4222-8222-222222222222",
       "resource": {
         "resourceType": "Patient",
         "identifier": [
@@ -147,7 +153,7 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:practitioner-uuid", 
+      "fullUrl": "urn:uuid:33333333-3333-4333-8333-333333333333",
       "resource": {
         "resourceType": "Practitioner",
         "identifier": [
@@ -165,7 +171,7 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:observation-uuid",
+      "fullUrl": "urn:uuid:44444444-4444-4444-8444-444444444444",
       "resource": {
         "resourceType": "Observation",
         "status": "final",
@@ -179,7 +185,7 @@ Content-Type: application/fhir+json
           ]
         },
         "subject": {
-          "reference": "urn:uuid:patient-uuid"
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
         },
         "valueQuantity": {
           "value": 72,
@@ -188,19 +194,51 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:condition-345678",
+      "fullUrl": "urn:uuid:55555555-5555-4555-8555-555555555555",
       "resource": {
         "resourceType": "Condition",
-        // truncated for brevity
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "233604007",
+              "display": "Pneumonia"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+        }
       }
     },
     {
-      "fullUrl": "urn:uuid:procedure-901234",
+      "fullUrl": "urn:uuid:66666666-6666-4666-8666-666666666666",
       "resource": {
         "resourceType": "Procedure",
-        // truncated for brevity
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "80146002",
+              "display": "Appendectomy"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+        },
+        "performedDateTime": "2026-01-27T14:30:00+10:00"
       }
-    },
+    }
   ]
 }
 ```
@@ -240,7 +278,7 @@ The MHR system creates a DocumentReference instance that links to the stored Bun
         ]
       },
       "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
-      "value": "8003604444567894"
+      "value": "8003608333647261"
     }
   },
   "author": [

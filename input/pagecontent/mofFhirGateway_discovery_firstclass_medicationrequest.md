@@ -39,7 +39,7 @@ The `authoredon` parameter **MAY** be repeated, up to a maximum of two occurrenc
 
 #### Example: All Available MedicationRequest Resources
 
-The following below illustrates an example of a GET request to retrieve a list of all available MedicationRequest resources for a specific patient.
+The following illustrates an example of a GET request to retrieve a list of all available MedicationRequest resources for a specific patient.
 
 ```HTTP
 GET /MedicationRequest?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 

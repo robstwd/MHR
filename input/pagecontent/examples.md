@@ -2,6 +2,8 @@ The following examples are published with this guide and all are available as a 
 
 **Health Identifier Service identifiers**: Efforts have been made to ensure that all examples use valid identifiers reserved for testing purposes in accordance with the Australian Health Identifier Service. Relevant example identifiers have been borrowed from the [HL7 AU FHIR Test Data repository ](https://github.com/hl7au/au-fhir-test-data) collection.
 
+Examples are illustrative and may contain placeholder values or provisional response details. They do not define additional requirements or override normative statements in the profiles, CapabilityStatements, or interface guidance.
+
 > {% include nonnormative-example-boilerplate.md %}
 
 <!-- ================================================ -->

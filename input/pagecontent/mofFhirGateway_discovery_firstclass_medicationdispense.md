@@ -39,7 +39,7 @@ The `whenhandedover` parameter **MAY** be repeated, up to a maximum of two occur
 
 #### Example: All Available MedicationDispense Resources
 
-The following below illustrates an example of a GET request to retrieve a list of all available MedicationDispense resources for a specific patient.
+The following illustrates an example of a GET request to retrieve a list of all available MedicationDispense resources for a specific patient.
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361
@@ -49,7 +49,7 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
 
 #### Example: MedicationDispense Resources Within a Date Range
 
-The following below illustrates an example of a GET request to retrieve a list of MedicationDispense resources for the same patient, that were handed over between the date range of 1 January 2026 and 1 June 2026.
+The following illustrates an example of a GET request to retrieve a list of MedicationDispense resources for the same patient, that were handed over between the date range of 1 January 2026 and 1 June 2026.
 
 ```HTTP
 GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361 

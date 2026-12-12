@@ -9,7 +9,7 @@ In the context of upload to the MHR as contained within a FHIR resource, Practit
 | Header | Description | FHIR resource map |
 |:----------|:------------|:------------|
 | `MHR-Client-Username`| Username of the client user, as a string. For example "Dr. Frank Devine" | `Practitioner.name` |
-| `MHR-Client-User-Id`| User ID of the client user, as a string. For example "8003618233389278" for a HPI-I | `Practitioner.identifier[HPII].value` |
+| `MHR-Client-User-Id`| User ID of the client user, as a string. For example "8003618233389278" for an HPI-I | `Practitioner.identifier[HPII].value` |
 
 </div>
 

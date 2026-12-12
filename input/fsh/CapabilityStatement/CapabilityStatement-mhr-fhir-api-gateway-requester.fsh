@@ -109,7 +109,7 @@ Medication resources **SHALL** be contained within the MedicationRequest resourc
 * rest.resource[=].searchParam[+].name = "authoredon"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationRequest-authoredon"
 * rest.resource[=].searchParam[=].type = #date
-* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationRequest resources. Format `YYYY-MM-DD` with an optional prefix restricted to `gt`, `lt`, `ge`, or `le` only (no other FHIR date-search prefixes permitted); may be repeated up to a maximum of two occurrences to bound a range."
+* rest.resource[=].searchParam[=].documentation = "Optional MedicationRequest date search. Values must be valid Gregorian dates from `0001-01-01` to `9999-12-31` in `YYYY-MM-DD` day precision. A single value has no prefix (FHIR equality) or one of `gt`, `lt`, `ge`, `le`; explicit `eq` and other prefixes are not permitted. At most two occurrences are allowed: one `ge`/`gt` lower and one `le`/`lt` upper bound, in either order. The lower date must precede the upper date, or equal it only with `ge` and `le`. Duplicate bounds, unprefixed pairs, comma-separated values, invalid dates and conflicting ranges are rejected with HTTP 400 and an OperationOutcome. See the Get MedicationRequest list interface for details."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
 
@@ -194,7 +194,7 @@ Medication resources **SHALL** be contained within the MedicationDispense resour
 * rest.resource[=].searchParam[+].name = "whenhandedover"
 * rest.resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/MedicationDispense-whenhandedover"
 * rest.resource[=].searchParam[=].type = #date
-* rest.resource[=].searchParam[=].documentation = "Optional date bound when retrieving a list of MedicationDispense resources. Format `YYYY-MM-DD` with an optional prefix restricted to `gt`, `lt`, `ge`, or `le` only (no other FHIR date-search prefixes permitted); may be repeated up to a maximum of two occurrences to bound a range."
+* rest.resource[=].searchParam[=].documentation = "Optional MedicationDispense date search. Values must be valid Gregorian dates from `0001-01-01` to `9999-12-31` in `YYYY-MM-DD` day precision. A single value has no prefix (FHIR equality) or one of `gt`, `lt`, `ge`, `le`; explicit `eq` and other prefixes are not permitted. At most two occurrences are allowed: one `ge`/`gt` lower and one `le`/`lt` upper bound, in either order. The lower date must precede the upper date, or equal it only with `ge` and `le`. Duplicate bounds, unprefixed pairs, comma-separated values, invalid dates and conflicting ranges are rejected with HTTP 400 and an OperationOutcome. See the Get MedicationDispense list interface for details."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #SHOULD
 

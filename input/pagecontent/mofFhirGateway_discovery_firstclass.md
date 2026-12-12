@@ -55,7 +55,7 @@ The submitting client is assumed to have the necessary authentication and author
 #### Other Assumptions
 
 * Patient resources are not returned in the result Bundle.
-* There is no pagination in the FHIR API, consistent with the behaviour of the current MHR system. **TBD** - if pagination is required, further requirements and design work is needed.
+* First-class resource searches support pagination. The page size is controlled by `_count`; the continuation parameter is resource-specific: MedicationRequest uses `_offset`, while MedicationDispense uses `_page_token`. Follow the `Bundle.link` with relation `next` rather than constructing a continuation URL.
 * If no resources match the search criteria, a `200 OK` response is returned with an empty `Bundle` of type `searchset` (`Bundle.total=0`).
 
 ### Search Request
@@ -82,8 +82,7 @@ The search parameters supported that are common across resource types are as fol
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to list resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `_include` | Resource-specific include parameter to also return related resources, e.g. `MedicationDispense:prescription`. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
-| `_count` | Requested result page size for paginated results. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
-| `_offset` | Offset for paginated results. Positive integer. Default 0. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
+| `_count` | Requested result page size, from 1 to 100 (default 20). | [number](https://hl7.org/fhir/R4/search.html#count) | OPTIONAL |
 
 </div>
 
@@ -108,11 +107,9 @@ TBD
 
 ##### Parameter: `_count`
 
-Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
+`_count` requests the number of matching resources to include on a page. The value **SHALL** be between 1 and 100 inclusive; if omitted, the default is 20. `Bundle.total` reports the number of matches for the search, not the number of entries on the current page. When a response includes a `Bundle.link` with relation `next`, clients **SHALL** follow that URL to continue the search.
 
-##### Parameter: `_offset`
-
-TBD
+The continuation parameter depends on the resource type. MedicationRequest uses `_offset`; MedicationDispense uses the opaque `_page_token` provided in the `next` link. See the resource-specific pages for details. Included resources requested with `_include` do not increase `Bundle.total`.
 
 #### Resource Specific Search Parameters
 

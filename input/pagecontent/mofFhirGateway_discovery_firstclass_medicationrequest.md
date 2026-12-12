@@ -35,6 +35,10 @@ Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0
 
 The `authoredon` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
 
+### Pagination
+
+MedicationRequest search supports `_count` and the zero-based `_offset` continuation parameter. `_count` accepts 1–100 and defaults to 20; `_offset` defaults to 0. To continue, clients **SHALL** follow the URL in the response `Bundle.link` whose relation is `next`, rather than calculating an offset from the number of entries.
+
 ### Examples
 
 #### Example: All Available MedicationRequest Resources

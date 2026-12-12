@@ -35,6 +35,10 @@ Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0
 
 The `whenhandedover` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
 
+### Pagination
+
+MedicationDispense search supports `_count` and an opaque `_page_token`. `_count` accepts 1–100 and defaults to 20. The token is supplied by the response `Bundle.link` whose relation is `next`; clients **SHALL** follow that URL unchanged and must not construct or interpret the token.
+
 ### Examples
 
 #### Example: All Available MedicationDispense Resources
@@ -68,7 +72,7 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
                         &_include=MedicationDispense:prescription
 ```
 
-When this parameter is supplied, the matching MedicationDispense resources are returned with a `search.mode` of `match`, and any corresponding authorising MedicationRequest resources are returned with a `search.mode` of `include`. The following is a potential response with most of the content removed to focus on the Bundle searchset response.
+When this parameter is supplied, the matching MedicationDispense resources are returned with a `search.mode` of `match`, and any corresponding authorising MedicationRequest resources are returned with a `search.mode` of `include`. `Bundle.total` counts matching MedicationDispense resources only; included MedicationRequest entries do not contribute to the total. The following is a potential response with most of the content removed to focus on the Bundle searchset response.
 
 ```HTTP
 200 OK

@@ -4,7 +4,7 @@
 
 The My Health Record (MHR) FHIR server is an OAuth 2.0 resource server requiring valid OAuth 2.0 access tokens presented by a client to access its APIs. The MHR access tokens are issued by the MHR Authorisation Service, which implements an OAuth 2.0 authorization server.
 
-This document provides guidance for developers to consume the OAuth APIs following the the OAuth 2.0 client_credentials grant as described in [section 1.3.4 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-1.3.4). The client_credentials grant supports authentication of a client, which is an instance of a conformant software product that an organisation uses to interact (via B2B transactions) with the MHR system.
+This document provides guidance for developers to consume the OAuth APIs using the OAuth 2.0 client_credentials grant as described in [section 1.3.4 of RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749#section-1.3.4). The client_credentials grant supports authentication of a client, which is an instance of a conformant software product that an organisation uses to interact (via B2B transactions) with the MHR system.
 
 An access token represents the permissions that the MHR Authorisation Service determines for the OAuth 2.0 client at the time when the access token is requested. A client must
 
@@ -115,7 +115,7 @@ Host: auth.mhr.digitalhealth.gov.au
 }
 ```
 
-**Step 2**:  The client sends the dynamic client registration request to the MHR Authorisation Service registration endpoint via a http POST and presents a client NASH certificate for mTLS.
+**Step 2**: The client sends the dynamic client registration request to the MHR Authorisation Service registration endpoint using an HTTP POST and presents a client NASH certificate for mTLS.
 
 **Step 3**:  The MHR Authorisation Service validates the client’s NASH certificate and checks it against the Certificate Revocation List (CRL).
 
@@ -245,6 +245,7 @@ The sequence has the following steps:
 |`accessing_org_id` |Mandatory  |The identifier of the organisation that is accessing the MHR system. <br> If the client is registered for a Healthcare Provider Organisation (`client_system_type` = CIS), then the organisation identifier in this parameter must match the organisation identifier in the client certificate.<br> If the client is registered for a Contracted Service Provider (`client_system_type` = CSP), the organisation identifier in this parameter will be a HPI-O, while the organisation identifier in the client certificate will be the CSP number. The MHR Authorisation Service will verify if the CSP can act on behalf of the accessing organisation before issuing an access token. Note that a Healthcare Provider Organisation can link their HPI-O to a CSP for accessing the MHR system via the Health Professional Online Service.|
 |`accessing_org_name` |Mandatory  |The name of the organisation associated with `accessing_org_id`.|
 |`alternate_org_name` |Optional |Alternate name of the accessing organisation.|
+|`digital_health_system` |Mandatory |Fixed to `system.mhr.b2b.v2`, as shown in the request example and dynamic client registration parameters.|
 |`scope`  |Mandatory  |Scope reflecting the requested access to the MHR system. The scope in the access token request cannot exceed the scope registered for the client. |
 
 </div>
@@ -264,7 +265,7 @@ digital_health_system=system.mhr.b2b.v2&
 scope=MedicationRequest.scrud%20MedicationDispense.scrud
 ```
 
-**Step 2**:  The client sends the token request to the MHR Authorisation Service via a http POST and presents a client NASH certificate for mTLS.
+**Step 2**: The client sends the token request to the MHR Authorisation Service using an HTTP POST and presents a client NASH certificate for mTLS.
 
 **Step 3**:  The MHR Authorisation Service validates the client’s NASH certificate and checks it against the Certificate Revocation List.
 

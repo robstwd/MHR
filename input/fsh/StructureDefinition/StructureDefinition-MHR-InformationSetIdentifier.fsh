@@ -26,5 +26,5 @@ Description: "This identifier profile defines a unique business identifier for a
 * value ^example[=].valueString = "1.2.36.1.2001.1005.52.20260112.1"
 * value ^example[+].label = "UUID-converted OID"
 * value ^example[=].valueString = "2.25.12336700598455765556474351659180321001"
-* value ^example[+].label = "UUID"
-* value ^example[=].valueString = "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+
+* value obeys const-1-identifier-value-oid

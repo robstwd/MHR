@@ -3,7 +3,7 @@
 Invariant: const-1-identifier-value-oid
 Description: "The identifier value SHALL be a valid Object Identifier (OID), expressed as a dotted-decimal numeric string (e.g. '2.25.12336700598455765556474351659180321001')."
 Severity: #error
-Expression: "matches('^[0-2]([.](0|[1-9][0-9]*))+$')"
+Expression: "matches('^((0|1)[.](0|[1-9]|[1-3][0-9])|2[.](0|[1-9][0-9]*))([.](0|[1-9][0-9]*))*$')"
 
 // MHR Information Instance Identifier
 // Reusable Identifier profile fixing the system used to uniquely identify a

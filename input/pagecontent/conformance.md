@@ -17,7 +17,7 @@ Client systems claiming conformance as a **MHR FHIR API Gateway Requester** **SH
 - [MHR MedicationRequest Coexist](StructureDefinition-mhr-medicationrequest-coexist.html) — medication request data structure conformance for discovery and reads
 - [MHR Medication Coexist](StructureDefinition-mhr-medication-coexist.html) — medication data structure conformance for discovery and reads
 
-For the profiles above, MHR FHIR API Gateway Requester actors **SHOULD** support upload, discovery and retrieval operations (for example `search` and `read`) while ensuring they can correctly parse and utilise the structured data according to profile specifications. See the FHIR HTTP operations documentation ([FHIR HTTP operations](https://hl7.org/fhir/R4/http.html)) and the AU Core general requirements ([AU Core general requirements](https://hl7.org.au/fhir/core/2.0.0-ballot/general-requirements.html)) for full details. MHR FHIR API Gateway Requester actors **SHOULD** consult the target Server's `CapabilityStatement` to determine the exact set of supported interactions.
+For the profiles above, MHR FHIR API Gateway Requesters **SHALL** support the interactions marked required in the target `CapabilityStatement`. For MedicationRequest and MedicationDispense, the published statements require `create` for upload and `search-type` for discovery and identifier-based retrieval; they do not declare a direct `read` interaction. Requesters **SHALL** correctly parse and use resources according to the applicable profiles. See the FHIR HTTP operations documentation ([FHIR HTTP operations](https://hl7.org/fhir/R4/http.html)) and the AU Core general requirements ([AU Core general requirements](https://hl7.org.au/fhir/core/2.0.0-ballot/general-requirements.html)) for full details.
 
 #### Search Parameters and Terminology
 
@@ -31,7 +31,7 @@ MHR FHIR API Gateway Requesters **SHALL** correctly handle OperationOutcome resp
 
 Conformance tests **SHOULD** verify that Requester implementations can:
 
-- Perform `upload`, `search` and `read` interactions against MedicationDispense, MedicationRequest as applicable (noting that Medication resource are contained with the aforementioned resources)
+- Perform `create` and `search-type` interactions against MedicationDispense and MedicationRequest as declared in the CapabilityStatement, including identifier-based retrieval through search (Medication resources are contained within these resources)
 - Handle multiple-result searches and pagination
 - Respect server-declared search parameters and handle unsupported parameters gracefully
 - Properly process OperationOutcome responses and error conditions
@@ -40,7 +40,7 @@ This document is intentionally narrow in scope for the Requester actor.
 
 #### Missing Data
 
-It is an expectation that [MHR FHIR API Gateway Requester Actor](CapabilityStatement-mhr-fhir-gateway-requester-cs.html) implementers **SHALL** be able to handle cases where missing data exists. Where mandatory elements are missing, this will be indicated by the established convention in FHIR, i.e. supplying the extension [`DataAbsentReason`](https://hl7.org/fhir/R4/extension-data-absent-reason.html).
+It is an expectation that [MHR FHIR API Gateway Requester Actor](CapabilityStatement-mhr-fhir-gateway-requester-cs.html) implementers **SHALL** be able to handle cases where data is absent. The [`DataAbsentReason`](https://hl7.org/fhir/R4/extension-data-absent-reason.html) extension may be used only where the element and applicable profile permit it. Adding this extension does not by itself satisfy a required element's cardinality or make an otherwise non-conformant resource conformant.
 
 
 ### Software Conformance Profile

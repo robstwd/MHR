@@ -56,7 +56,7 @@ Reference has been made to international and Australian Standards, and to Standa
 * [FHIR, Release 4 (v{{ site.data.fhir.version }}) [HL7FHIR4]](#HL7FHIR4)
 * [Australian Base Profiles Implementation Guide [HL7AUBIG]](#HL7AUBIG)
 * [Australian Core Profiles Implementation Guide [HL7AUCIG]](#HL7AUCIG)
-* [FHIRPath Specification v3.0.0 STU3 [HL7FHIRPATH]](#HL7FHIRPATH)
+* [FHIRPath Specification v2.0.0 (Normative) [HL7FHIRPATH]](#HL7FHIRPATH)
 
 Wherever possible, material in this specification is based on existing standards. All efforts have been made to minimise divergence from the HL7 Australia standards ([AU Core [HL7AUCIG]](#HL7AUCIG) and [AU Base [HL7AUBIG]](#HL7AUBIG)) to provide for system interoperability and compatibility with other profiles. Issues of an editorial nature in the source material (such as spelling or punctuation errors) are intentionally reproduced.
 
@@ -72,6 +72,8 @@ This implementation guide builds on other specifications, helping ensure a consi
 
 {% include dependency-table-short.xhtml %}
 
+In addition to the AU Base and AU Core preview packages, this guide depends on `au.gov.digitalhealth.fhir.cc` at the floating version `current`. A fixed release and versioned web links for the preview dependencies remain to be confirmed.
+
 ### Cross Version Analysis
 
 {% include cross-version-analysis.xhtml %}
@@ -82,14 +84,14 @@ This implementation guide builds on other specifications, helping ensure a consi
 
 ### References
 
-|[<a name="HL7AUBIG">HL7AUBIG</a>]| HL7 Australia, AU Base Implementation Guide, package v7.0.0-preview1 (preview dependency pinned in `sushi-config.yaml`)|
-||[AU Base canonical](http://hl7.org.au/fhir/ImplementationGuide/hl7.fhir.au.base)|
+|[<a name="HL7AUBIG">HL7AUBIG</a>]| HL7 Australia, AU Base Implementation Guide, preview package v7.0.0-preview1|
+||Canonical URI: `http://hl7.org.au/fhir/ImplementationGuide/hl7.fhir.au.base`|
 
 |[<a name="HL7FHIR4">HL7FHIR4</a>]|Health Level Seven, Inc., 30 October 2019, FHIR R4.|
 ||[http://hl7.org/fhir/R4/](http://hl7.org/fhir/R4/)|
 
-|[<a name="HL7AUCIG">HL7AUCIG</a>]| HL7 Australia, AU Core Implementation Guide, package v3.0.0-preview1 (preview dependency pinned in `sushi-config.yaml`)|
-||[AU Core canonical](http://hl7.org.au/fhir/core/ImplementationGuide/hl7.fhir.au.core)|
+|[<a name="HL7AUCIG">HL7AUCIG</a>]| HL7 Australia, AU Core Implementation Guide, preview package v3.0.0-preview1|
+||Canonical URI: `http://hl7.org.au/fhir/core/ImplementationGuide/hl7.fhir.au.core`|
 
-|[<a name="HL7FHIRPATH">HL7FHIRPATH</a>]| HL7 International, FHIRPath Specification, v3.0.0 STU3|
-||[http://hl7.org/fhirpath](http://hl7.org/fhirpath)|
+|[<a name="HL7FHIRPATH">HL7FHIRPATH</a>]| HL7 International, FHIRPath Specification, v2.0.0 Normative|
+||[http://hl7.org/fhirpath/N1](http://hl7.org/fhirpath/N1)|

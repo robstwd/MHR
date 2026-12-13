@@ -21,5 +21,5 @@ https://build.fhir.org/ig/AuDigitalHealth/MHR/branches/main/en/index.html
 ### Contributing
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
  
-### License
-This project is licensed under Creative Commons license 4.0 - see the [LICENSE](LICENSE) file for details.
+### Licence
+The repository includes a [Creative Commons Attribution 4.0 International licence](LICENSE). The scope of this licence and conflicting notices in the guide are awaiting confirmation by the Australian Digital Health Agency legal owner.

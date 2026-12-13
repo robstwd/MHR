@@ -8,6 +8,8 @@
 
 ### Copyright © 2026 Australian Digital Health Agency
 
+> **Draft notice:** The following all-rights-reserved statement conflicts with the Creative Commons statement below. The applicable terms and their scope are awaiting confirmation by the Australian Digital Health Agency legal owner.
+
 {% include disclaimers-adha.md %}
 
 ### Regenstrief Institute (LOINC)
@@ -26,15 +28,13 @@
 
 {% include disclaimers-hl7_international.md %}
 
-### Creative Commons 4.0 licence
+### Creative Commons Attribution 4.0 International licence
 
 {% include disclaimers-creativecommons.md %}
 
 ### Intellectual Property Considerations
 
-The repository `LICENSE`, README, and ImplementationGuide metadata identify this project as licensed under Creative Commons Attribution 4.0 International. The scope of that declaration must be confirmed by the Australian Digital Health Agency legal owner; this page does not assert that third-party material is included in that license.
-
-FHIR, AU Base, AU Core, terminology, and other third-party material may be subject to separate copyright notices and license terms. Refer to the applicable upstream notices below and do not interpret this page as placing the entire FHIR specification or incorporated third-party content in the public domain. Confirm the final scope and required notices with the legal owner before publication.
+HL7 FHIR core material is dedicated under CC0 as described in the [FHIR licence](http://hl7.org/fhir/R4/license.html), which also describes rules for use of the FHIR name and logo. AU Base, AU Core, terminologies and other third-party material remain subject to their own notices and terms. These terms do not by themselves determine the licence for ADHA-authored MHR IG content.
 
 {% include ip-statements.xhtml %}
 

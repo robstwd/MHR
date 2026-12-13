@@ -2,13 +2,13 @@
 
 ### Scope
 
-**Draft for consultation.** Interface behavior and examples may change as open contract decisions are confirmed; see [Known Issues](known-issues.html).
+Interface behaviour and examples may change as open contract decisions are confirmed; see [Known Issues](known-issues.html).
 
 This Implementation Guide (IG) defines the interaction between two actors: the MHR FHIR API Gateway Requester, an external client system that submits requests to access or contribute MHR content, and the MHR FHIR API Gateway Responder, which exposes the MHR FHIR API and processes those requests. It specifies the expected behaviours for each.
 
 The capability statements in this IG set out the minimum operations and behaviours that conformant Requester and Responder implementations must support.
 
-The scope covers the Gateway interfaces for uploading, discovering, and retrieving clinical documents and MedicationRequest or MedicationDispense resources, plus document-scoped logical removal. The IG does not define provider-directory services. Feedback and proposed changes are welcome, provided they remain within the MHR Gateway scope.
+The scope covers the Gateway interfaces for uploading, discovering, and retrieving clinical documents and MedicationRequest or MedicationDispense resources, plus document-scoped logical removal. Feedback and proposed changes are welcome, provided they remain within the MHR Gateway scope.
 
 ### Introduction
 

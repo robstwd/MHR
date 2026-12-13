@@ -31,11 +31,15 @@ In addition to the common search parameters, MedicationDispense retrieval suppor
 
 </div>
 
-Each value **SHALL** match the regular expression `^(gt|lt|ge|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$` (using regex alternation). This checks the shape only: the date **SHALL** also be a valid Gregorian calendar date from `0001-01-01` to `9999-12-31`. Only day precision (`YYYY-MM-DD`) is accepted, not a year, month, or date-time. The only permitted prefixes are `gt`, `lt`, `ge`, and `le`; an absent prefix means FHIR `eq` (equality at day precision), while an explicit `eq` is not accepted.
+> **Draft proposal:** The input limits and error handling below require confirmation against the gateway contract; they are not yet established gateway behaviour.
 
-The `whenhandedover` parameter **MAY** occur once or twice; comma-separated values are not permitted. A single value may use any permitted prefix or no prefix. Two occurrences **SHALL** consist of one lower bound (`ge` or `gt`) and one upper bound (`le` or `lt`), in either order; unprefixed values and duplicate lower or upper bounds are not permitted in a pair. The lower date **SHALL** be earlier than the upper date, or equal only when the prefixes are `ge` and `le`. Prefixes have their [FHIR date search](https://hl7.org/fhir/R4/search.html#date) meanings.
+Each value would match the regular expression `^(gt|lt|ge|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$` (using regex alternation). This checks the shape only: the date would also be a valid Gregorian calendar date from `0001-01-01` to `9999-12-31`. Only day precision (`YYYY-MM-DD`) is accepted, not a year, month, or date-time. The only permitted prefixes are `gt`, `lt`, `ge`, and `le`; an absent prefix means FHIR `eq` (equality at day precision), while an explicit `eq` is not accepted.
 
-The responder **SHALL** reject malformed or invalid dates, unsupported prefixes, more than two occurrences, and invalid or conflicting bounds with HTTP `400 Bad Request` and an `OperationOutcome`. A valid range that finds no matching resources returns an empty searchset.
+The `whenhandedover` parameter may occur once or twice; comma-separated values are not permitted. A single value may use any permitted prefix or no prefix. Two occurrences would consist of one lower bound (`ge` or `gt`) and one upper bound (`le` or `lt`), in either order; unprefixed values and duplicate lower or upper bounds are not permitted in a pair. The lower date would be earlier than the upper date, or equal only when the prefixes are `ge` and `le`. Prefixes have their [FHIR date search](https://hl7.org/fhir/R4/search.html#date) meanings.
+
+The responder would reject malformed or invalid dates, unsupported prefixes, more than two occurrences, and invalid or conflicting bounds with HTTP `400 Bad Request` and an `OperationOutcome`. A valid range that finds no matching resources returns an empty searchset.
+
+For point values, consecutive-day bounds such as `gt2026-01-01` and `lt2026-01-02` define an empty interval even though the lower date precedes the upper date. Whether the gateway rejects such a range or returns an empty searchset, the timezone for date-only bounds against stored timestamps, acceptance of explicit `eq`, the backend date limits, and the error status all remain to be confirmed.
 
 For example, `whenhandedover=2024-02-29` and `whenhandedover=le2026-01-01&whenhandedover=ge2026-01-01` are valid. `whenhandedover=2023-02-29`, `whenhandedover=eq2026-01-01`, `whenhandedover=ge2026-01-01&whenhandedover=gt2026-02-01`, and `whenhandedover=gt2026-01-01&whenhandedover=le2026-01-01` are invalid.
 
@@ -186,4 +190,4 @@ When no MedicationDispense resources match the specified patient identifier and 
 
 #### Failure
 
-If an error is encountered during processing, an OperationOutcome response is returned to the caller. Details to come.
+The proposed date-validation response is `400 Bad Request` with an `OperationOutcome`, pending gateway confirmation as described above. Other failure status mappings remain to be confirmed.

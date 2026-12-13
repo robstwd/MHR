@@ -134,7 +134,7 @@ A successful execution of the search interaction will:
 
 #### Failure
 
-Details to be determined.
+Specific status mappings, including date-validation errors, remain to be confirmed.
 
 A failed execution of the search interaction will:
 

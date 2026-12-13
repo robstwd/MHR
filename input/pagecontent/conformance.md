@@ -32,9 +32,10 @@ MHR FHIR API Gateway Requesters **SHALL** correctly handle OperationOutcome resp
 Conformance tests **SHOULD** verify that Requester implementations can:
 
 - Perform `upload`, `search` and `read` interactions against MedicationDispense, MedicationRequest as applicable (noting that Medication resource are contained with the aforementioned resources)
-- Handle multi-result searches and follow the resource-specific pagination links and parameters advertised in the target `CapabilityStatement`
+- Handle multiple-result searches and pagination
 - Respect server-declared search parameters and handle unsupported parameters gracefully
 - Properly process OperationOutcome responses and error conditions
+- Follow the resource-specific pagination links and parameters advertised in the target `CapabilityStatement`
 
 This document is intentionally narrow in scope for the Requester actor.
 

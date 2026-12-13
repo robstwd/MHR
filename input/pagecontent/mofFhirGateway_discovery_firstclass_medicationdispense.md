@@ -28,8 +28,6 @@ In addition to the common search parameters, MedicationDispense list discovery s
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `whenhandedover`| The date the medication was handed over to the patient. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
-| `_page_token` | Opaque continuation token from the `next` link. | string | OPTIONAL |
-| `_include` | Include the authorising prescription with `MedicationDispense:prescription`. | string | OPTIONAL |
 
 </div>
 
@@ -40,6 +38,17 @@ The `whenhandedover` parameter **MAY** be repeated, up to a maximum of two occur
 ### Pagination
 
 MedicationDispense search supports `_count` and an opaque `_page_token`. `_count` accepts 1–100 and defaults to 20. The token is supplied by the response `Bundle.link` whose relation is `next`; clients **SHALL** follow that URL unchanged and must not construct or interpret the token.
+
+Additional search parameters:
+
+<div class="mhr-styled-table" markdown="1">
+
+| Parameter | Description | Type | Conformance |
+|:----------|:------------|:------------|:------------|
+| `_page_token` | Opaque continuation token from the `next` link. | string | OPTIONAL |
+| `_include` | Include the authorising prescription with `MedicationDispense:prescription`. | string | OPTIONAL |
+
+</div>
 
 ### Examples
 

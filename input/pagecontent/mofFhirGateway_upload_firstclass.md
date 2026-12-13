@@ -97,9 +97,11 @@ On validation or persistence failure, the API Gateway **SHALL** return an approp
 
 ### Upload process for superseding an existing first-class FHIR resources
 
-> **The following content has not been confirmed by project architects / engineers and is subject to change.**
+> **Draft proposal:** The following supersede workflow, examples, identifier rules and responses have not been confirmed by project architects or engineers and are not established gateway requirements.
 
-A client revises a previously uploaded first-class resource by **superseding** it rather than submitting a new, unrelated resource. Superseding creates a new version of the resource in the MHR NRS; the prior version is retained as `_history` for audit purposes.
+The CapabilityStatements do not currently advertise conditional update. Whether an existing resource without an Information Set Identifier can be superseded, or requires a generated identifier, remains to be confirmed.
+
+Under this proposal, a client would revise a previously uploaded first-class resource by **superseding** it rather than submitting a new, unrelated resource. Superseding would create a new version of the resource in the MHR NRS; the prior version would be retained as `_history` for audit purposes.
 
 #### Sequence diagram
 
@@ -143,21 +145,21 @@ sequenceDiagram
 
 #### Inputs
 
-The uploading client **SHALL** send a single, complete FHIR resource instance representing the new revision in the request body, in the same way as for a create request, and **SHALL** include the HTTP headers required by the interface.
+The proposed request would send a single, complete FHIR resource instance representing the new revision in the request body, in the same way as for a create request, and include the HTTP headers required by the interface.
 
 ##### HTTP Method
 
-The uploading client **SHALL** use a conditional `PUT` to supersede an existing resource, addressing it by its current business identifier rather than its server-assigned id:
+The proposed interaction uses a conditional `PUT` to supersede an existing resource, addressing it by its current business identifier rather than its server-assigned id:
 
 ```
 PUT <external-base-url>/<resource type>?identifier=<system>|<value>
 ```
 
-`<value>` **SHALL** be the identifier value currently held by the resource being superseded. Resource-specific upload pages identify which business identifier is used for this purpose.
+`<value>` would be the identifier value currently held by the resource being superseded. Resource-specific upload pages identify the proposed business identifier for this purpose.
 
 ##### Request body identifiers
 
-To establish the revision lineage, the submitted resource **SHALL**:
+To establish the revision lineage, the proposal would require the submitted resource to:
 
 - Include a new Information Instance Identifier value that is different from the one used to address the request and from every prior revision's Information Instance Identifier.
 - Carry the same Information Set Identifier as the resource being superseded, unchanged across all revisions in the lineage.
@@ -166,9 +168,9 @@ Resource-specific upload pages identify the specific identifier slices this rule
 
 #### Processing
 
-The MHR FHIR API Gateway instigates the same validation of the submitted resource as for a create request, including terminology requirements.
+The MHR FHIR API Gateway would instigate the same validation of the submitted resource as for a create request, including terminology requirements.
 
-In addition, the API Gateway resolves the identifier search parameter to the resource being superseded. The following conflict conditions are provisional and to be confirmed, including their exact HTTP status codes:
+In addition, the API Gateway would resolve the identifier search parameter to the resource being superseded. The following conflict conditions are provisional and to be confirmed, including their exact HTTP status codes:
 
 - No existing resource matches the supplied identifier.
 - More than one existing resource matches the supplied identifier.
@@ -181,13 +183,13 @@ The MHR FHIR API Gateway's transaction Bundle, persistence process, and storage-
 
 To be confirmed:
 
-On successful supersession, the API Gateway **SHALL** return `200 OK` and a `Location` header for the new version of the resource.
+The proposed successful supersession response is `200 OK` with a `Location` header for the new version of the resource.
 
 ```HTTP
 Location: https://<base>/<resourceType>/<id>/_history/<versionId>
 ```
 
-On a conflict (no match, ambiguous match, or an identifier rule violation) or a validation failure, the API Gateway **SHALL** return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. The response **SHALL** describe the issue without exposing internal diagnostics or sensitive information.
+On a conflict (no match, ambiguous match, or an identifier rule violation) or a validation failure, the proposal would return an appropriate HTTP error status and an `OperationOutcome`. The status-code mapping and failure behavior are to be confirmed. Error responses must not expose internal diagnostics or sensitive information.
 
 ### Example
 

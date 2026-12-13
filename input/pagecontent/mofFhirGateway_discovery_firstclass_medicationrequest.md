@@ -19,7 +19,7 @@ The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_disco
 
 #### Resource Specific Search Parameters
 
-In addition to the common search parameters, MedicationRequest retrieval supports the following resource-specific parameter:
+In addition to the common search parameters, MedicationRequest list discovery supports the following resource-specific parameters:
 
 ##### Parameter: `authoredon`
 
@@ -28,12 +28,36 @@ In addition to the common search parameters, MedicationRequest retrieval support
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `authoredon` | One or two date bounds for list retrieval. | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+| `_offset` | Zero-based offset for list discovery. | number | OPTIONAL |
 
 </div>
 
 Each value **SHALL** match the regular expression `^(gt\|lt\|ge\|le)?[0-9]{4}-[0-9]{2}-[0-9]{2}$`, i.e. an optional comparator prefix (`gt`, `lt`, `ge`, `le`) followed by a date in `YYYY-MM-DD` form.
 
 The `authoredon` parameter **MAY** be repeated, up to a maximum of two occurrences, to bound a date range (a lower bound using `ge`/`gt` and an upper bound using `le`/`lt`).
+
+### Pagination
+
+MedicationRequest search supports `_count` and the zero-based `_offset` continuation parameter. `_count` accepts 1–100 and defaults to 20; `_offset` defaults to 0. To continue, clients **SHALL** follow the URL in the response `Bundle.link` whose relation is `next`, rather than calculating an offset from the number of entries.
+
+For example, a response containing one match on the first of two pages might contain:
+
+```json
+{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "total": 2,
+  "link": [
+    { "relation": "self", "url": "https://example.org/fhir/MedicationRequest?patient.identifier=http%3A%2F%2Fns.electronichealth.net.au%2Fid%2Fhi%2Fihi%2F1.0%7C8003608833357361&_count=1" },
+    { "relation": "next", "url": "https://example.org/fhir/MedicationRequest?patient.identifier=http%3A%2F%2Fns.electronichealth.net.au%2Fid%2Fhi%2Fihi%2F1.0%7C8003608833357361&_count=1&_offset=1" }
+  ],
+  "entry": [
+    { "resource": { "resourceType": "MedicationRequest", "id": "447784" }, "search": { "mode": "match" } }
+  ]
+}
+```
+
+The entry is abbreviated to illustrate pagination rather than a complete conformant resource.
 
 ### Examples
 

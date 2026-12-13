@@ -144,13 +144,13 @@ Medication resources **SHALL** be contained within the MedicationRequest resourc
 
 * rest.resource[=].searchParam[+].name = "_count"
 * rest.resource[=].searchParam[=].type = #number
-* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20); use with `_offset` to page through results."
+* rest.resource[=].searchParam[=].documentation = "Optional list-discovery page size (1-100, default 20). Follow the Bundle.link `next` URL to continue; identifier-specific retrieval does not paginate."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 
 * rest.resource[=].searchParam[+].name = "_offset"
 * rest.resource[=].searchParam[=].type = #number
-* rest.resource[=].searchParam[=].documentation = "Optional zero-based index of the first result in a set of query results (default 0); use with `_count` for pagination."
+* rest.resource[=].searchParam[=].documentation = "Optional zero-based list-discovery offset (default 0). Follow the Bundle.link `next` URL rather than constructing one; identifier-specific retrieval does not paginate."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 
@@ -264,6 +264,7 @@ Medication resources **SHALL** be contained within the MedicationRequest resourc
 // =======================================================================================================================================
 
 * rest.resource[+].type = #MedicationDispense
+* rest.resource[=].searchInclude[+] = "MedicationDispense:prescription"
 
 // only supports GET search interactions
 * rest.resource[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-search-mode"
@@ -332,13 +333,13 @@ Medication resources **SHALL** be contained within the MedicationDispense resour
 
 * rest.resource[=].searchParam[+].name = "_count"
 * rest.resource[=].searchParam[=].type = #number
-* rest.resource[=].searchParam[=].documentation = "Optional requested page size (1-100, default 20)."
+* rest.resource[=].searchParam[=].documentation = "Optional list-discovery page size (1-100, default 20); identifier-specific retrieval does not paginate."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 
 * rest.resource[=].searchParam[+].name = "_page_token"
 * rest.resource[=].searchParam[=].type = #string
-* rest.resource[=].searchParam[=].documentation = "Optional opaque paging cursor taken from a Bundle.link `next` URL."
+* rest.resource[=].searchParam[=].documentation = "Optional opaque list-discovery cursor supplied in the Bundle.link `next` URL; identifier-specific retrieval does not paginate."
 * rest.resource[=].searchParam[=].extension[0].url = "http://hl7.org/fhir/StructureDefinition/capabilitystatement-expectation"
 * rest.resource[=].searchParam[=].extension[0].valueCode = #MAY
 

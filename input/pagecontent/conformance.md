@@ -35,6 +35,7 @@ Conformance tests **SHOULD** verify that Requester implementations can:
 - Handle multiple-result searches and pagination
 - Respect server-declared search parameters and handle unsupported parameters gracefully
 - Properly process OperationOutcome responses and error conditions
+- Follow the resource-specific pagination links and parameters advertised in the target `CapabilityStatement`
 
 This document is intentionally narrow in scope for the Requester actor.
 

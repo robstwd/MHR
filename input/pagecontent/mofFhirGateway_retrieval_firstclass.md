@@ -47,6 +47,8 @@ sequenceDiagram
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the retrieval operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
+Identifier-specific retrieval returns at most one matching resource and does not support pagination. Pagination parameters are for list discovery.
+
 ### Search Request
 
 #### Search Request Headers
@@ -71,8 +73,6 @@ The search parameters supported that are common across resource types are as fol
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to retrieve resources, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
 | `identifier` | The business identifier of the specific resource instance, in `system\|value` form. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
-| `_count` | Requested result page size for paginated results. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
-| `_offset` | Offset for paginated results. Positive integer. Default 0. | [number](https://hl7.org/fhir/R4/search.html#number) | OPTIONAL |
 
 </div>
 
@@ -105,14 +105,6 @@ An example usage is:
 ```HTTP
 GET /<ResourceType>?identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.211093360279117420001397522837800873081
 ```
-
-##### Parameter: `_count`
-
-Refer to the [R4 FHIR specification](https://hl7.org/fhir/R4/search.html#count) for usage regarding the `_count` search parameter.
-
-##### Parameter: `_offset`
-
-TBD
 
 ### Search Response
 

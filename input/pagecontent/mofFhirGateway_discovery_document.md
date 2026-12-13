@@ -50,7 +50,7 @@ The submitting client is assumed to have the necessary authentication and author
 #### Other Assumptions
 
 * Documents that have been logically removed (see [MHR FHIR API Gateway - Logical Removal Interfaces](mofFhirGateway_removal.html)) are excluded from ordinary discovery results unless explicitly requested. The precise mechanism for this is to be confirmed.
-* There is no pagination in the FHIR API, consistent with the behaviour of the current MHR system. **TBD** - if pagination is required, further requirements and design work is needed.
+* Pagination for document (`DocumentReference`) discovery is to be confirmed; first-class resource pagination is described separately.
 * If no DocumentReference entries match the search criteria, a `200 OK` response is returned with an empty `Bundle` of type `searchset` (`Bundle.total=0`).
 
 ### Search Request

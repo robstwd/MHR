@@ -12,6 +12,6 @@ The FHIR Practitioner elements are mapped to the HL7 V2 XCN (Extended Composite 
 | `Practitioner.name.given[0]` | `XCN.3` (Given Name) | The first instance of the FHIR `Practitioner.name.given` array |
 | `Practitioner.name.given[1..n]` | `XCN.4` (Second/Further Given Names) | The second and subsequent instances of the FHIR `Practitioner.name.given` array |
 | `Practitioner.name.prefix` | `XCN.6` (Prefix) | |
-| `Practitioner.identifier[HPII].value` | `XCN.9` (ID Number) | The value of the HPI-I identifier inserted into the XCN component string e.g. `&1.2.36.1.2001.1003.0.8003616566682210&ISO` |
+| `Practitioner.identifier[hpii].value` | `XCN.1` (ID Number) | The HPI-I identifier value. The assigning authority is represented separately in `XCN.9`. |
 
 </div>

@@ -21,7 +21,7 @@ Description: "This identifier profile defines a unique business identifier for a
 * system = $MHRInformationSetIdentifierSystem (exactly)
 
 * value 1..1
-* value ^short = "Globally unique Information Set Identifier"
+* value ^short = "Globally unique Information Set Identifier as an OID"
 * value ^example[+].label = "ARC-based OID"
 * value ^example[=].valueString = "1.2.36.1.2001.1005.52.20260112.1"
 * value ^example[+].label = "UUID-converted OID"

@@ -99,6 +99,8 @@ On validation or persistence failure, the API Gateway **SHALL** return an approp
 
 > **The following content has not been confirmed by project architects / engineers and is subject to change.**
 
+The CapabilityStatements do not currently advertise conditional update. Whether an existing resource without an Information Set Identifier can be superseded, or requires a generated identifier, remains to be confirmed.
+
 A client revises a previously uploaded first-class resource by **superseding** it rather than submitting a new, unrelated resource. Superseding creates a new version of the resource in the MHR NRS; the prior version is retained as `_history` for audit purposes.
 
 #### Sequence diagram

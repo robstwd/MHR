@@ -68,9 +68,9 @@ Content-Type: application/fhir+json
 
 ### Updating (superseding) a MedicationRequest
 
-A client revises a previously uploaded MedicationRequest using the common supersede pattern described in [Upload first-class resource interface](mofFhirGateway_upload_firstclass.html#upload-process-for-superseding-an-existing-first-class-fhir-resources). The request is addressed to the MedicationRequest being superseded using its current `identifier[MHR_Information_Instance_Identifier]`, and the submitted body carries a new Information Instance Identifier while keeping the same `identifier[MHR_Information_Set_Identifier]`.
+Under the provisional [common supersede proposal](mofFhirGateway_upload_firstclass.html#upload-process-for-superseding-an-existing-first-class-fhir-resources), the request would be addressed to the MedicationRequest being superseded using its current `identifier[MHR_Information_Instance_Identifier]`. The submitted body would carry a new Information Instance Identifier while keeping the same `identifier[MHR_Information_Set_Identifier]`. This interaction and its responses require confirmation.
 
-For example, the following request supersedes the MedicationRequest created in the example above:
+For example, the following illustrative request would supersede the MedicationRequest created in the example above:
 
 ```HTTP
 PUT <base>/MedicationRequest?identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|2.25.302836700598455765556474351659180321001
@@ -89,7 +89,7 @@ MHR-Client-Username: Dr. Frank Devine
 
 ##### Supersede success
 
-Following successful validation and successful supersession, the new revision of the `MedicationRequest` is persisted as a new version, with its associated `DocumentReference` and `Provenance` resources updated accordingly; the prior version is retained as history.
+In this proposal, following successful validation and supersession, the new revision of the `MedicationRequest` would be persisted as a new version, with its associated `DocumentReference` and `Provenance` resources updated accordingly; the prior version would be retained as history.
 
 ```HTTP
 HTTP/1.1 200 OK
@@ -100,7 +100,7 @@ Location: https://<base>/MedicationRequest/533003/_history/2
 
 ##### Supersede failure
 
-If the identifier search parameter does not resolve to exactly one existing MedicationRequest, or the submitted Information Instance Identifier has not changed from the resource being superseded, the API Gateway returns an HTTP error and an `OperationOutcome`. The status code and failure behavior shown here are provisional pending confirmation with architects and engineers.
+If the identifier search parameter does not resolve to exactly one existing MedicationRequest, or the submitted Information Instance Identifier has not changed from the resource being superseded, the proposal would return an HTTP error and an `OperationOutcome`. The status code and failure behavior shown here are provisional pending confirmation with architects and engineers.
 
 ```HTTP
 HTTP/1.1 409 Conflict

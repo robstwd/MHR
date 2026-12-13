@@ -4,7 +4,7 @@
 
 ### Overview
 
-This page describes the common pattern for discovering first-class FHIR resources for a patient. Discovery is performed using a standard FHIR search returning a `Bundle` of type `searchset` containing all matching resources for the patient, optionally constrained by other data point such as a date range. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific search parameters, processing, and examples.
+This page describes the common pattern for discovering first-class FHIR resources for a patient. Discovery is performed using a standard FHIR search returning a `Bundle` of type `searchset` containing a page of matching resources, optionally constrained by other data such as a date range. Resource-specific pages identify the supported resource type, applicable profile, any resource-specific search parameters, processing, and examples.
 
 This discovery pattern, described below, is applied to each supported resource type, with a dedicated page describing any resource-specific examples.
 
@@ -50,7 +50,7 @@ sequenceDiagram
 
 #### Authorisation Tokens
 
-The submitting client is assumed to have the necessary authentication and authorisation to perform the upload operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
+The submitting client is assumed to have the necessary authentication and authorisation to perform the discovery operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
 #### Other Assumptions
 
@@ -81,7 +81,6 @@ The search parameters supported that are common across resource types are as fol
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `patient.identifier` | The IHI of the patient for whom to list resources. | [token](https://hl7.org/fhir/R4/search.html#token) | REQUIRED |
-| `_include` | Resource-specific include parameter to also return related resources, e.g. `MedicationDispense:prescription`. | [string](https://hl7.org/fhir/R4/search.html#string) | OPTIONAL |
 | `_count` | Requested result page size, from 1 to 100 (default 20). | [number](https://hl7.org/fhir/R4/search.html#count) | OPTIONAL |
 
 </div>
@@ -101,15 +100,13 @@ An example usage is:
 GET /<ResourceType>?patient.identifier=http://ns.electronichealth.net.au/id/hi/ihi/1.0|8003608833357361
 ```
 
-##### Parameter: `_include`
-
-TBD
-
 ##### Parameter: `_count`
 
 `_count` requests the number of matching resources to include on a page. The value **SHALL** be between 1 and 100 inclusive; if omitted, the default is 20. `Bundle.total` reports the number of matches for the search, not the number of entries on the current page. When a response includes a `Bundle.link` with relation `next`, clients **SHALL** follow that URL to continue the search.
 
 The continuation parameter depends on the resource type. MedicationRequest uses `_offset`; MedicationDispense uses the opaque `_page_token` provided in the `next` link. See the resource-specific pages for details. Included resources requested with `_include` do not increase `Bundle.total`.
+
+The handling of invalid or out-of-range `_count` and `_offset` values and invalid or expired `_page_token` values remains to be confirmed.
 
 #### Resource Specific Search Parameters
 
@@ -127,7 +124,7 @@ A successful execution of the search interaction will:
 * return a `200 OK` HTTP status code.
 * return a `Bundle` response body of type `searchset`, containing either:
   * `Bundle.total=0` (zero) indicating no records matched the search criteria, i.e. an empty `Bundle`.
-  * `Bundle.total=n` indicating that `n` records matched the search criteria, with the matching resources included in the `Bundle.entry` array.
+  * `Bundle.total=n` indicating that `n` primary resources matched across all pages, with the current page and any included resources in the `Bundle.entry` array.
 
 #### Failure
 

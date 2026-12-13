@@ -19,7 +19,7 @@ The [MHR FHIR API Gateway - Get first-class resources list](mofFhirGateway_disco
 
 #### Resource Specific Search Parameters
 
-In addition to the common search parameters, MedicationDispense retrieval supports the following resource-specific parameter:
+In addition to the common search parameters, MedicationDispense list discovery supports the following resource-specific parameters:
 
 ##### Parameter: `whenhandedover`
 
@@ -28,6 +28,8 @@ In addition to the common search parameters, MedicationDispense retrieval suppor
 | Parameter | Description | Type | Conformance |
 |:----------|:------------|:------------|:------------|
 | `whenhandedover`| The date the medication was handed over to the patient. Can only be used with the prefixes `gt`, `lt`, `ge`, or `le` (no other prefixes permitted). | [date](https://hl7.org/fhir/R4/search.html#date) | OPTIONAL |
+| `_page_token` | Opaque continuation token from the `next` link. | string | OPTIONAL |
+| `_include` | Include the authorising prescription with `MedicationDispense:prescription`. | string | OPTIONAL |
 
 </div>
 
@@ -82,6 +84,7 @@ When this parameter is supplied, the matching MedicationDispense resources are r
 {
   "resourceType": "Bundle",
   "type": "searchset",
+  "total": 1,
   "entry": [
     {
       "fullUrl": "http://<baseUrl>/MedicationDispense/530852",

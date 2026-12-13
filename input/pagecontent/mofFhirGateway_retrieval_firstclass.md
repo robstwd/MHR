@@ -47,6 +47,8 @@ sequenceDiagram
 
 The submitting client is assumed to have the necessary authentication and authorisation to perform the retrieval operation - refer to [OAuth Developer Guide for Organisation Access to MHR FHIR APIs](OAuth-Developer-Guide.html) for full details.
 
+Identifier-specific retrieval returns at most one matching resource and does not support pagination. Pagination parameters are for list discovery.
+
 ### Search Request
 
 #### Search Request Headers

@@ -9,3 +9,5 @@ This table lists known issues with this specification at the time of publishing.
 |           |             |
 
 </div>
+
+The all-rights-reserved ADHA notice conflicts with the CC BY 4.0 notice. The ADHA legal owner must confirm the applicable terms and scope before publication; see [Licence and Legal](legal.html).

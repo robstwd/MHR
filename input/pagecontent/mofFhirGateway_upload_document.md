@@ -6,7 +6,7 @@
 
 This page describes the common pattern for uploading document-style clinical content to the MHR FHIR API Gateway as a complete FHIR Clinical Document, following the architecture defined by the [HL7 International FHIR Clinical Documents Implementation Guide](http://hl7.org/fhir/uv/fhir-clinical-document). The document itself is a FHIR `Bundle` of type `document`, whose first entry is a Composition resource indexing the remaining clinical content entries.
 
-The uploading client shall post the FHIR `Bundle` of type `document` to the MHR FHIR API Gateway to the Bundle endpoint and that Bundle is stored in the MHR National Repository Service (NRS). However, thenMHR system will generate a corresponding `DocumentReference` resource to represent the uploaded document in the registry as well as extract (as yet unspecified) clinical resources from the submitted Bundle. The MHR system will also maintain the linkage between the `DocumentReference` and the original document Bundle with a generated Provenance resource.
+The uploading client shall post the FHIR `Bundle` of type `document` to the MHR FHIR API Gateway to the Bundle endpoint and that Bundle is stored in the MHR National Repository Service (NRS). The MHR system will generate a corresponding `DocumentReference` resource to represent the uploaded document in the registry as well as extract (as yet unspecified) clinical resources from the submitted Bundle. The MHR system will also maintain the linkage between the `DocumentReference` and the original document Bundle with a generated Provenance resource.
 
 > **Supersede/versioning of an existing document Bundle is currently out of scope of this page and is to be confirmed.**
 
@@ -80,11 +80,21 @@ The body **SHALL** contain a `Bundle` resource of type `document`. Its first ent
 
 The MHR API Gateway **SHALL** return a `201 Created` response with an `OperationOutcome` resource when the submission is successful. In case of processing failure, it **SHALL** return an appropriate error response with an `OperationOutcome`.
 
+### Example
+
+#### Step 1: Submit the document
+
+The Bundle identifier system in this example is illustrative; the MHR document Bundle business identifier system remains to be confirmed.
+
 **Request:**
 
 ```HTTP
 POST /Bundle
+Authorization: Bearer <access-token>
 Content-Type: application/fhir+json
+MHR-Client-User-Id: 8003616566719020
+MHR-Client-Id-Type: HPII
+MHR-Client-Username: Dr Sarah Jones
 ```
 
 **Request Body:**
@@ -93,13 +103,23 @@ Content-Type: application/fhir+json
 {
   "resourceType": "Bundle",
   "type": "document",
+  "identifier": {
+    "system": "urn:ietf:rfc:3986",
+    "value": "urn:uuid:77777777-7777-4777-8777-777777777777"
+  },
   "timestamp": "2026-01-28T10:30:00+10:00",
   "entry": [
     {
-      "fullUrl": "urn:uuid:composition-uuid",
+      "fullUrl": "urn:uuid:11111111-1111-4111-8111-111111111111",
       "resource": {
         "resourceType": "Composition",
         "status": "final",
+        "date": "2026-01-28T10:30:00+10:00",
+        "title": "Discharge summary",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Discharge summary.</p></div>"
+        },
         "type": {
           "coding": [
             {
@@ -110,18 +130,28 @@ Content-Type: application/fhir+json
           ]
         },
         "subject": {
-          "reference": "urn:uuid:patient-uuid"
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
         },
         "author": [
           {
-            "reference": "urn:uuid:practitioner-uuid"
+            "reference": "urn:uuid:33333333-3333-4333-8333-333333333333"
           }
         ],
         "section": [
           {
+            "text": {
+              "status": "generated",
+              "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Heart rate, condition and procedure.</p></div>"
+            },
             "entry": [
               {
-                "reference": "urn:uuid:observation-uuid"
+                "reference": "urn:uuid:44444444-4444-4444-8444-444444444444"
+              },
+              {
+                "reference": "urn:uuid:55555555-5555-4555-8555-555555555555"
+              },
+              {
+                "reference": "urn:uuid:66666666-6666-4666-8666-666666666666"
               }
             ]
           }
@@ -129,11 +159,20 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:patient-uuid",
+      "fullUrl": "urn:uuid:22222222-2222-4222-8222-222222222222",
       "resource": {
         "resourceType": "Patient",
         "identifier": [
           {
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "NI",
+                  "display": "National unique individual identifier"
+                }
+              ]
+            },
             "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
             "value": "8003608333647261"
           }
@@ -147,7 +186,7 @@ Content-Type: application/fhir+json
       }
     },
     {
-      "fullUrl": "urn:uuid:practitioner-uuid", 
+      "fullUrl": "urn:uuid:33333333-3333-4333-8333-333333333333",
       "resource": {
         "resourceType": "Practitioner",
         "identifier": [
@@ -159,13 +198,14 @@ Content-Type: application/fhir+json
         "name": [
           {
             "family": "Jones",
-            "given": ["Dr. Sarah"]
+            "prefix": ["Dr"],
+            "given": ["Sarah"]
           }
         ]
       }
     },
     {
-      "fullUrl": "urn:uuid:observation-uuid",
+      "fullUrl": "urn:uuid:44444444-4444-4444-8444-444444444444",
       "resource": {
         "resourceType": "Observation",
         "status": "final",
@@ -179,28 +219,62 @@ Content-Type: application/fhir+json
           ]
         },
         "subject": {
-          "reference": "urn:uuid:patient-uuid"
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
         },
         "valueQuantity": {
           "value": 72,
-          "unit": "beats/min"
+          "unit": "beats/min",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:condition-345678",
+      "fullUrl": "urn:uuid:55555555-5555-4555-8555-555555555555",
       "resource": {
         "resourceType": "Condition",
-        // truncated for brevity
+        "clinicalStatus": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+              "code": "active"
+            }
+          ]
+        },
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "233604007",
+              "display": "Pneumonia"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+        }
       }
     },
     {
-      "fullUrl": "urn:uuid:procedure-901234",
+      "fullUrl": "urn:uuid:66666666-6666-4666-8666-666666666666",
       "resource": {
         "resourceType": "Procedure",
-        // truncated for brevity
+        "status": "completed",
+        "code": {
+          "coding": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "80146002",
+              "display": "Appendectomy"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:22222222-2222-4222-8222-222222222222"
+        },
+        "performedDateTime": "2026-01-27T14:30:00+10:00"
       }
-    },
+    }
   ]
 }
 ```
@@ -240,7 +314,7 @@ The MHR system creates a DocumentReference instance that links to the stored Bun
         ]
       },
       "system": "http://ns.electronichealth.net.au/id/hi/ihi/1.0",
-      "value": "8003604444567894"
+      "value": "8003608333647261"
     }
   },
   "author": [

@@ -1,6 +1,6 @@
 # My Health Record (MHR)
 
-~~ **to be developed** ~~
+This draft describes the My Health Record FHIR API Gateway interfaces, profiles and conformance guidance for community consultation.
 
 # FHIR Implementation Guide (IG)
  

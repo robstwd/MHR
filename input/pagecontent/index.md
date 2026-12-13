@@ -2,17 +2,15 @@
 
 ### Scope
 
-**~~ Under development ~~**
+Interface behaviour and examples may change as open contract decisions are confirmed; see [Known Issues](known-issues.html).
 
 This Implementation Guide (IG) defines the interaction between two actors: the MHR FHIR API Gateway Requester, an external client system that submits requests to access or contribute MHR content, and the MHR FHIR API Gateway Responder, which exposes the MHR FHIR API and processes those requests. It specifies the expected behaviours for each.
 
 The capability statements in this IG set out the minimum operations and behaviours that conformant Requester and Responder implementations must support.
 
-The MHR FHIR IG is an open specification, allowing implementers to extend it for their own use cases as long as they meet its conformance requirements. Feedback from the Australian FHIR Community Process (AFCP) strongly supported keeping the specification open, enabling a wider range of provider directory implementations and simplifying connectivity between systems.
+The scope covers the Gateway interfaces for uploading, discovering, and retrieving clinical documents and MedicationRequest or MedicationDispense resources, plus document-scoped logical removal. Feedback and proposed changes are welcome, provided they remain within the MHR Gateway scope.
 
 ### Introduction
-
-**~~ Under development ~~**
 
 MHR is Australia's secure consumer-controlled national electronic health record system that contains an online summary of an individual's key health information.
 

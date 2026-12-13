@@ -6,7 +6,7 @@ When implementing API interactions with the MHR FHIR API Gateway, implementers n
 
 - <a href="https://hl7.org/fhir/R4/security.html" target="_blank">FHIR Security Considerations</a>
 - <a href="https://hl7.org/fhir/R4/safety.html" target="_blank">FHIR Implementer Safety Checklist</a>
-- <a href="https://build.fhir.org/ig/hl7au/au-fhir-core/security.html" target="_blank">AU Core Security and Privacy</a>
+- Security and privacy guidance in the AU Core dependency listed on the [home page](index.html#relationships-with-other-work)
 
 Implementers of the MHR FHIR API Gateway need to be aware of their obligations regarding security, privacy, and consent in Australia.
 

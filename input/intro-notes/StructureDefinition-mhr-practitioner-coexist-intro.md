@@ -9,9 +9,12 @@ In the context of upload to the MHR as contained within a FHIR resource, Practit
 | Header | Description | FHIR resource map |
 |:----------|:------------|:------------|
 | `MHR-Client-Username`| Username of the client user, as a string. For example "Dr. Frank Devine" | `Practitioner.name` |
-| `MHR-Client-User-Id`| User ID of the client user, as a string. For example "8003618233389278" for a HPI-I | `Practitioner.identifier[HPII].value` |
+| `MHR-Client-User-Id`| User ID of the client user, as a string. For example "8003618233389278" for an HPI-I | `Practitioner.identifier[hpii].value` when `MHR-Client-Id-Type` is `HPII` |
+| `MHR-Client-Id-Type` | Type of client user identifier. | The mapping for `PortalUserIdentifier` and `LocalSystemIdentifier` is to be confirmed. |
 
 </div>
+
+The current profile requires an HPI-I in `Practitioner.identifier[hpii]`. How this requirement applies when the header uses a non-HPI-I identifier type is awaiting confirmation.
 
 Refer to the [HTTP header requirements](header-requirements.html) page for details.
 

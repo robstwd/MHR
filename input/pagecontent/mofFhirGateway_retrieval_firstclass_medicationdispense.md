@@ -19,11 +19,10 @@ GET /MedicationDispense?patient.identifier=http://ns.electronichealth.net.au/id/
                         &identifier=http://ns.electronichealth.net.au/id/information-instance-identifier|1.2.36.1.2001.1005.52.20260112.1
 
 Authorization: Bearer <JWT-token>
-Content-Type: application/fhir+json
 Accept: application/fhir+json
 X-Request-Id: c2f1a7e4-5b0d-4f3e-8a6b-9d2e7c1f0a34
 MHR-Client-User-Id: 8003618233389278
-MHR-Client-Id-Type: HPIO
+MHR-Client-Id-Type: HPII
 MHR-Client-Username: Dr. Frank Devine
 ```
 
